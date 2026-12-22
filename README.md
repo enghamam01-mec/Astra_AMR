@@ -351,60 +351,27 @@ The custom Rotation Shim controller introduces collision-checked forward movemen
 
 ---
 
-## SLAM Session Data
+## Mapping and Maps
 
-The repository includes saved indoor SLAM session files:
+Astra AMR uses pre-generated occupancy grid maps for localization and autonomous navigation.
 
-```text
-astra_world_session_clean_01.data
-astra_world_session_clean_01.posegraph
-```
+The project includes maps for the following environments:
 
-These files are retained separately from the occupancy-grid maps used by Nav2.
+- Indoor Test Environment.
+- Factory Environment.
+- Company Environment (Floors 0, 1, and 2).
 
-SLAM Toolbox parameters are available in:
+Maps are stored in:
+
+`astra_amr_navigation/maps/`
+
+Each map consists of:
+- `.yaml` file containing map metadata.
+- `.pgm` file containing the occupancy grid image.
+
+SLAM Toolbox configuration is maintained in:
 
 `astra_amr_navigation/config/mapper_params_online_async.yaml`
-
----
-
-## Documentation
-
-Additional project documentation:
-
-- [System Architecture](docs/ARCHITECTURE.md)
-- [GitHub Upload Instructions](docs/GITHUB_UPLOAD.md)
-- [Bringup Package](astra_amr_bringup/README.md)
-- [Navigation Package](astra_amr_navigation/README.md)
-- [Gazebo Package](astra_amr_gazebo/README.md)
-
----
-
-## Hardware Context
-
-The robot description represents a differential-drive AMR platform with:
-
-- Two powered drive wheels.
-- Caster wheel assembly.
-- 2D LiDAR.
-- IMU.
-- Raspberry Pi-based computing architecture in the physical platform.
-
-Simulation behavior and physical hardware performance must be validated separately.
-
----
-
-## Development
-
-The project is organized to support independent development of its ROS 2 packages.
-
-Build artifacts and local environment files are excluded through `.gitignore`.
-
----
-
-## License
-
-No open-source license has been selected yet. Until a license is added, this project remains all-rights-reserved.
 
 ---
 
