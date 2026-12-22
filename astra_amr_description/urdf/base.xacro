@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="astra_amr">
+
+
+    <xacro:macro name="base" params="">
+
+
+        <!-- ================================== -->
+        <!-- Base Link                           -->
+        <!-- إطار المرجع الأساسي                  -->
+        <!-- ================================== -->
+
+        <link name="base_link"/>
+
+
+        <!-- ================================== -->
+        <!-- Chassis Link                        -->
+        <!-- جسم الروبوت الرئيسي                  -->
+        <!-- ================================== -->
+
+        <link name="chassis_link">
+
+
+            <!-- الخصائص الفيزيائية -->
+            <inertial>
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <mass value="${chassis_mass}"/>
+
+                <!-- عزم القصور الذاتي لصندوق متجانس -->
+                <inertia
+                    ixx="${chassis_mass * (chassis_width * chassis_width + chassis_height * chassis_height) / 12.0}"
+                    ixy="0.0"
+                    ixz="0.0"
+                    iyy="${chassis_mass * (chassis_length * chassis_length + chassis_height * chassis_height) / 12.0}"
+                    iyz="0.0"
+                    izz="${chassis_mass * (chassis_length * chassis_length + chassis_width * chassis_width) / 12.0}"/>
+
+            </inertial>
+
+
+            <!-- الشكل المرئي -->
+            <visual name="chassis_visual">
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+
+                </geometry>
+
+                <material name="chassis_blue">
+
+                    <color rgba="0.10 0.25 0.65 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!-- الشكل المستخدم في حساب التصادم -->
+            <collision name="chassis_collision">
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+
+                </geometry>
+
+            </collision>
+
+        </link>
+
+
+        <!-- ================================== -->
+        <!-- Chassis Joint                       -->
+        <!-- تثبيت الهيكل على إطار المرجع         -->
+        <!-- ================================== -->
+
+        <joint name="chassis_joint"
+               type="fixed">
+
+            <parent link="base_link"/>
+
+            <child link="chassis_link"/>
+
+            <!-- ارتفاع مركز الهيكل عن الأرض -->
+            <origin
+                xyz="0 0 ${chassis_ground_clearance + chassis_height / 2.0}"
+                rpy="0 0 0"/>
+
+        </joint>
+
+
+    </xacro:macro>
+
+</robot>

@@ -1,0 +1,319 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="astra_amr">
+
+
+    <xacro:macro name="caster" params="">
+
+
+        <!-- ================================== -->
+        <!-- Caster Fork Link                    -->
+        <!-- شوكة عجلة التوازن                   -->
+        <!-- ================================== -->
+
+        <link name="caster_fork_link">
+
+
+            <!-- الخصائص الفيزيائية التقريبية -->
+            <inertial>
+
+                <origin
+                    xyz="${-(caster_trail + 0.005) / 2.0} 0 ${-caster_fork_length / 2.0}"
+                    rpy="0 0 0"/>
+
+                <mass value="${caster_fork_mass}"/>
+
+                <!-- تقريب الشوكة إلى صندوق محيط بأبعادها -->
+                <inertia
+                    ixx="${caster_fork_mass * (caster_fork_span * caster_fork_span + caster_fork_length * caster_fork_length) / 12.0}"
+                    ixy="0.0"
+                    ixz="0.0"
+                    iyy="${caster_fork_mass * ((caster_trail + 0.005) * (caster_trail + 0.005) + caster_fork_length * caster_fork_length) / 12.0}"
+                    iyz="0.0"
+                    izz="${caster_fork_mass * ((caster_trail + 0.005) * (caster_trail + 0.005) + caster_fork_span * caster_fork_span) / 12.0}"/>
+
+            </inertial>
+
+
+            <!-- الذراع الأفقي الذي يصل الشوكة بمحور الالتفاف -->
+            <visual name="caster_fork_bridge_visual">
+
+                <origin
+                    xyz="${-caster_trail / 2.0} 0 -0.005"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="${caster_trail} ${caster_fork_span} 0.01"/>
+
+                </geometry>
+
+                <material name="caster_fork_material">
+
+                    <color rgba="0.30 0.30 0.30 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!-- ذراع الشوكة الأول -->
+            <visual name="caster_fork_left_visual">
+
+                <origin
+                    xyz="${-caster_trail} ${caster_wheel_width / 2.0 + caster_fork_gap + caster_fork_width / 2.0} ${-caster_fork_length / 2.0}"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="0.01 ${caster_fork_width} ${caster_fork_length}"/>
+
+                </geometry>
+
+                <material name="caster_fork_material">
+
+                    <color rgba="0.30 0.30 0.30 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!-- ذراع الشوكة الثاني -->
+            <visual name="caster_fork_right_visual">
+
+                <origin
+                    xyz="${-caster_trail} ${-(caster_wheel_width / 2.0 + caster_fork_gap + caster_fork_width / 2.0)} ${-caster_fork_length / 2.0}"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="0.01 ${caster_fork_width} ${caster_fork_length}"/>
+
+                </geometry>
+
+                <material name="caster_fork_material">
+
+                    <color rgba="0.30 0.30 0.30 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!-- التصادم للذراع الأفقي -->
+            <collision name="caster_fork_bridge_collision">
+
+                <origin
+                    xyz="${-caster_trail / 2.0} 0 -0.005"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="${caster_trail} ${caster_fork_span} 0.01"/>
+
+                </geometry>
+
+            </collision>
+
+
+            <!-- التصادم للذراع الأول -->
+            <collision name="caster_fork_left_collision">
+
+                <origin
+                    xyz="${-caster_trail} ${caster_wheel_width / 2.0 + caster_fork_gap + caster_fork_width / 2.0} ${-caster_fork_length / 2.0}"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="0.01 ${caster_fork_width} ${caster_fork_length}"/>
+
+                </geometry>
+
+            </collision>
+
+
+            <!-- التصادم للذراع الثاني -->
+            <collision name="caster_fork_right_collision">
+
+                <origin
+                    xyz="${-caster_trail} ${-(caster_wheel_width / 2.0 + caster_fork_gap + caster_fork_width / 2.0)} ${-caster_fork_length / 2.0}"
+                    rpy="0 0 0"/>
+
+                <geometry>
+
+                    <box
+                        size="0.01 ${caster_fork_width} ${caster_fork_length}"/>
+
+                </geometry>
+
+            </collision>
+
+        </link>
+
+
+        <!-- ================================== -->
+        <!-- Caster Swivel Joint                 -->
+        <!-- التفاف الشوكة حول المحور الرأسي      -->
+        <!-- ================================== -->
+
+        <joint name="caster_swivel_joint"
+               type="continuous">
+
+            <parent link="chassis_link"/>
+
+            <child link="caster_fork_link"/>
+
+            <!-- محور الالتفاف مثبت أسفل الهيكل -->
+            <origin
+                xyz="${caster_x_position} 0 ${-chassis_height / 2.0}"
+                rpy="0 0 0"/>
+
+            <!-- محور رأسي يسمح للشوكة بالالتفاف -->
+            <axis xyz="0 0 1"/>
+
+            <limit
+                effort="2.0"
+                velocity="10.0"/>
+
+            <dynamics
+                damping="0.1"
+                friction="0.0"/>
+
+        </joint>
+
+
+        <!-- ================================== -->
+        <!-- Caster Wheel Link                  -->
+        <!-- جسم عجلة التوازن                   -->
+        <!-- ================================== -->
+
+        <link name="caster_wheel_link">
+
+
+            <inertial>
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <mass value="${caster_wheel_mass}"/>
+
+                <!--
+                    الأسطوانة محورها Y.
+                    Iyy عزم القصور حول محور دوران العجلة.
+                -->
+
+                <inertia
+                    ixx="${caster_wheel_mass * (3.0 * caster_radius * caster_radius + caster_wheel_width * caster_wheel_width) / 12.0}"
+                    ixy="0.0"
+                    ixz="0.0"
+                    iyy="${caster_wheel_mass * caster_radius * caster_radius / 2.0}"
+                    iyz="0.0"
+                    izz="${caster_wheel_mass * (3.0 * caster_radius * caster_radius + caster_wheel_width * caster_wheel_width) / 12.0}"/>
+
+            </inertial>
+
+
+            <!-- الشكل المرئي للعجلة -->
+            <visual name="caster_wheel_visual">
+
+                <origin
+                    xyz="0 0 0"
+                    rpy="1.57079632679 0 0"/>
+
+                <geometry>
+
+                    <cylinder
+                        radius="${caster_radius}"
+                        length="${caster_wheel_width}"/>
+
+                </geometry>
+
+                <material name="caster_wheel_material">
+
+                    <color rgba="0.15 0.15 0.15 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!--
+                Collision is a SPHERE, not a cylinder: a real caster touches the floor
+                at one point, so it can swivel freely. A cylinder gives a line contact
+                that scrubs sideways when the robot turns or reverses, which is a main
+                cause of "robot does not follow commands" in tight corridors.
+            -->
+            <collision name="caster_wheel_collision">
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <geometry>
+
+                    <sphere radius="${caster_radius}"/>
+
+                </geometry>
+
+            </collision>
+
+        </link>
+
+
+        <!-- Very low friction on the caster so it never drags the chassis -->
+        <gazebo reference="caster_wheel_link">
+            <mu1>0.01</mu1>
+            <mu2>0.01</mu2>
+            <kp>100000.0</kp>
+            <kd>10.0</kd>
+        </gazebo>
+
+        <!-- Fork pieces must not touch the floor or wheel -->
+        <gazebo reference="caster_fork_link">
+            <mu1>0.01</mu1>
+            <mu2>0.01</mu2>
+        </gazebo>
+
+
+        <!-- ================================== -->
+        <!-- Caster Wheel Joint                 -->
+        <!-- دوران عجلة التوازن نفسها           -->
+        <!-- ================================== -->
+
+        <joint name="caster_wheel_joint"
+               type="continuous">
+
+            <parent link="caster_fork_link"/>
+
+            <child link="caster_wheel_link"/>
+
+            <!--
+                مركز العجلة خلف محور الالتفاف،
+                وارتفاعها محسوب من الخلوص الأرضي.
+            -->
+
+            <origin
+                xyz="${-caster_trail} 0 ${caster_radius - chassis_ground_clearance}"
+                rpy="0 0 0"/>
+
+            <!-- محور دوران العجلة -->
+            <axis xyz="0 1 0"/>
+
+            <limit
+                effort="2.0"
+                velocity="20.0"/>
+
+            <dynamics
+                damping="0.05"
+                friction="0.0"/>
+
+        </joint>
+
+
+    </xacro:macro>
+
+</robot>

@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="astra_amr">
+
+
+    <xacro:macro name="wheel" params="side x_pos y_pos">
+
+
+        <!-- ================================== -->
+        <!-- Wheel Link                         -->
+        <!-- جسم العجلة                          -->
+        <!-- ================================== -->
+
+        <link name="${side}_wheel_link">
+
+
+            <inertial>
+
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+
+                <mass value="${wheel_mass}"/>
+
+                <!--
+                    العجلة أسطوانة محورها Y.
+                    لذلك Iyy هو عزم القصور حول محور الدوران.
+                -->
+
+                <inertia
+                    ixx="${wheel_mass * (3.0 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+                    ixy="0.0"
+                    ixz="0.0"
+                    iyy="${wheel_mass * wheel_radius * wheel_radius / 2.0}"
+                    iyz="0.0"
+                    izz="${wheel_mass * (3.0 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"/>
+
+            </inertial>
+
+
+            <!-- الشكل المرئي -->
+            <visual name="${side}_wheel_visual">
+
+                <!-- تحويل محور الأسطوانة من Z إلى Y -->
+                <origin
+                    xyz="0 0 0"
+                    rpy="1.57079632679 0 0"/>
+
+                <geometry>
+
+                    <cylinder
+                        radius="${wheel_radius}"
+                        length="${wheel_width}"/>
+
+                </geometry>
+
+                <material name="${side}_wheel_material">
+
+                    <color rgba="0.08 0.08 0.08 1.0"/>
+
+                </material>
+
+            </visual>
+
+
+            <!-- الشكل المستخدم لحساب التصادم -->
+            <collision name="${side}_wheel_collision">
+
+                <origin
+                    xyz="0 0 0"
+                    rpy="1.57079632679 0 0"/>
+
+                <geometry>
+
+                    <cylinder
+                        radius="${wheel_radius}"
+                        length="${wheel_width}"/>
+
+                </geometry>
+
+            </collision>
+
+        </link>
+
+
+        <!-- High-grip drive wheels: no slip at the higher acceleration limits -->
+        <gazebo reference="${side}_wheel_link">
+            <mu1>1.2</mu1>
+            <mu2>1.2</mu2>
+            <kp>500000.0</kp>
+            <kd>50.0</kd>
+        </gazebo>
+
+
+        <!-- ================================== -->
+        <!-- Wheel Joint                         -->
+        <!-- مفصل دوران العجلة                   -->
+        <!-- ================================== -->
+
+        <joint name="${side}_wheel_joint"
+               type="continuous">
+
+            <parent link="chassis_link"/>
+
+            <child link="${side}_wheel_link"/>
+
+            <!--
+                X: موضع العجلة على امتداد طول الروبوت.
+                Y: موضع العجلة على جانبه.
+                Z: موضع المحور بالنسبة إلى مركز الهيكل.
+            -->
+
+            <origin
+                xyz="${x_pos} ${y_pos} ${wheel_radius - chassis_ground_clearance - chassis_height / 2.0}"
+                rpy="0 0 0"/>
+
+            <!-- محور الدوران -->
+            <axis xyz="0 1 0"/>
+
+            <limit
+                effort="10.0"
+                velocity="20.0"/>
+
+            <dynamics
+                damping="0.05"
+                friction="0.0"/>
+
+        </joint>
+
+
+    </xacro:macro>
+
+</robot>

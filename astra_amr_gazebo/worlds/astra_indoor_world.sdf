@@ -1,0 +1,2197 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.8">
+  <world name="astra_indoor_world">
+    <gravity>0 0 -9.8</gravity>
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name="ignition::gazebo::systems::Physics" filename="ignition-gazebo-physics-system" />
+    <plugin name="ignition::gazebo::systems::UserCommands" filename="ignition-gazebo-user-commands-system" />
+    <plugin name="ignition::gazebo::systems::SceneBroadcaster" filename="ignition-gazebo-scene-broadcaster-system" />
+    <plugin name="ignition::gazebo::systems::Sensors" filename="libignition-gazebo-sensors-system.so">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin name="ignition::gazebo::systems::Imu" filename="libignition-gazebo-imu-system.so" />
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic" />
+    <scene>
+      <ambient>0.55 0.55 0.58 1</ambient>
+      <background>0.78 0.82 0.88 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name="indoor_floor">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <geometry>
+            <box>
+              <size>18 14 0.1</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="floor_visual">
+          <geometry>
+            <box>
+              <size>18 14 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.52 1</ambient>
+            <diffuse>0.62 0.64 0.66 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="indoor_building_walls">
+      <static>true</static>
+      <link name="walls_link">
+        <collision name="west_outer_wall_collision">
+          <pose>-8.925 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 14 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="west_outer_wall_visual">
+          <pose>-8.925 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 14 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="east_outer_wall_collision">
+          <pose>8.925 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 14 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="east_outer_wall_visual">
+          <pose>8.925 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 14 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="south_outer_west_collision">
+          <pose>-4.85 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="south_outer_west_visual">
+          <pose>-4.85 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="south_outer_east_collision">
+          <pose>4.85 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="south_outer_east_visual">
+          <pose>4.85 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="north_outer_west_collision">
+          <pose>-4.85 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="north_outer_west_visual">
+          <pose>-4.85 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="north_outer_east_collision">
+          <pose>4.85 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="north_outer_east_visual">
+          <pose>4.85 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="south_corridor_end_collision">
+          <pose>0 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.75 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="south_corridor_end_visual">
+          <pose>0 -6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.75 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="north_corridor_end_collision">
+          <pose>0 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.75 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="north_corridor_end_visual">
+          <pose>0 6.925 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.75 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="west_room_partition_collision">
+          <pose>-4.9 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.2 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="west_room_partition_visual">
+          <pose>-4.9 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.2 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="east_room_partition_collision">
+          <pose>4.9 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.2 0.15 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="east_room_partition_visual">
+          <pose>4.9 0 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.2 0.15 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="west_corridor_segment_1_collision">
+          <pose>-0.8 -5.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 2.0999999999999996 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="west_corridor_segment_1_visual">
+          <pose>-0.8 -5.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 2.0999999999999996 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="west_corridor_segment_2_collision">
+          <pose>-0.8 -1.1500000000000001 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 5.1 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="west_corridor_segment_2_visual">
+          <pose>-0.8 -1.1500000000000001 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 5.1 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="west_corridor_segment_3_collision">
+          <pose>-0.8 4.8 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 4.4 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="west_corridor_segment_3_visual">
+          <pose>-0.8 4.8 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 4.4 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="east_corridor_segment_1_collision">
+          <pose>0.8 -4.8 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 4.4 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="east_corridor_segment_1_visual">
+          <pose>0.8 -4.8 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 4.4 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="east_corridor_segment_2_collision">
+          <pose>0.8 1.1500000000000001 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 5.1 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="east_corridor_segment_2_visual">
+          <pose>0.8 1.1500000000000001 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 5.1 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name="east_corridor_segment_3_collision">
+          <pose>0.8 5.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 2.0999999999999996 2.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="east_corridor_segment_3_visual">
+          <pose>0.8 5.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15 2.0999999999999996 2.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.54 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1.0</intensity>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>100</range>
+        <linear>0.01</linear>
+        <constant>0.9</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+    <model name="electronics_workbench_A">
+      <static>true</static>
+      <link name="link">
+        <collision name="top_collision">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg1_collision">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="back_panel_collision">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_panel_visual">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-6.4 4.9 0 0 0 0</pose>
+    </model>
+    <model name="oscilloscope_station">
+      <static>true</static>
+      <link name="link">
+        <collision name="cabinet_collision">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.55 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="cabinet_visual">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.55 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="scope_collision">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.32 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="scope_visual">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.32 0.28</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="screen_collision">
+          <pose>0 0.18 1.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.03 0.18</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="screen_visual">
+          <pose>0 0.18 1.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.03 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.16 0.30 0.22 1</ambient>
+            <diffuse>0.25 0.42 0.30 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-3.7 5.1 0 0 0 0</pose>
+    </model>
+    <model name="component_storage_shelves">
+      <static>true</static>
+      <link name="link">
+        <collision name="base_collision">
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.24</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="base_visual">
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="shelf1_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="shelf1_visual">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="shelf2_collision">
+          <pose>0 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="shelf2_visual">
+          <pose>0 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="shelf3_collision">
+          <pose>0 0 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="shelf3_visual">
+          <pose>0 0 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 2.2 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="side1_collision">
+          <pose>-0.29 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07 2.2 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="side1_visual">
+          <pose>-0.29 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07 2.2 2.0</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="side2_collision">
+          <pose>0.29 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07 2.2 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="side2_visual">
+          <pose>0.29 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07 2.2 2.0</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-8.0 2.0 0 0 0 0</pose>
+    </model>
+    <model name="electronics_island_table">
+      <static>true</static>
+      <link name="link">
+        <collision name="top_collision">
+          <pose>0 0 0.82 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 0.75 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.82 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 0.75 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg1_collision">
+          <pose>-0.65 -0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>-0.65 -0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>0.65 -0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>0.65 -0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>-0.65 0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>-0.65 0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>0.65 0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>0.65 0.3 0.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="instrument_collision">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.32 0.32</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="instrument_visual">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.32 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-3.2 2.0 0 0 0 0</pose>
+    </model>
+    <model name="mechanical_workbench_B">
+      <static>true</static>
+      <link name="link">
+        <collision name="top_collision">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg1_collision">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="back_panel_collision">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_panel_visual">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-6.3 -4.9 0 0 0 0</pose>
+    </model>
+    <model name="tool_cabinet">
+      <static>true</static>
+      <link name="link">
+        <collision name="body_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 1.5 1.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="body_visual">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 1.5 1.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="drawer1_collision">
+          <pose>0 0.77 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.58 1.42 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="drawer1_visual">
+          <pose>0 0.77 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.58 1.42 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="drawer2_collision">
+          <pose>0 0.77 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.58 1.42 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="drawer2_visual">
+          <pose>0 0.77 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.58 1.42 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="top_collision">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 1.6 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 1.6 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-8.0 -2.0 0 0 0 0</pose>
+    </model>
+    <model name="mechanical_test_rig">
+      <static>true</static>
+      <link name="link">
+        <collision name="base_collision">
+          <pose>0 0 0.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 1.0 0.36</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="base_visual">
+          <pose>0 0 0.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 1.0 0.36</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>0 0 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="platform_visual">
+          <pose>0 0 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="column1_collision">
+          <pose>-0.48 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 1.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column1_visual">
+          <pose>-0.48 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 1.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="column2_collision">
+          <pose>0.48 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 1.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column2_visual">
+          <pose>0.48 0 1.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 1.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="crossbar_collision">
+          <pose>0 0 1.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.1 0.16 0.16</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="crossbar_visual">
+          <pose>0 0 1.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.1 0.16 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-3.1 -2.1 0 0 0 0</pose>
+    </model>
+    <model name="parts_pallet_stack">
+      <static>true</static>
+      <link name="link">
+        <collision name="pallet_collision">
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.75 0.18</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pallet_visual">
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.75 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="box1_collision">
+          <pose>-0.22 0 0.48 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.62 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="box1_visual">
+          <pose>-0.22 0 0.48 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.62 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.60 0.52 1</ambient>
+            <diffuse>0.78 0.76 0.67 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="box2_collision">
+          <pose>0.25 0 0.48 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.62 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="box2_visual">
+          <pose>0.25 0 0.48 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.48 0.62 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.60 0.52 1</ambient>
+            <diffuse>0.78 0.76 0.67 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-6.1 -2.0 0 0 0 0</pose>
+    </model>
+    <model name="robotics_integration_bench">
+      <static>true</static>
+      <link name="link">
+        <collision name="top_collision">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.92 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.0 0.85 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg1_collision">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>-0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>0.88 -0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>-0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>0.88 0.34 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 0.1 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="back_panel_collision">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_panel_visual">
+          <pose>0 0.34 1.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.08 0.55</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>6.3 4.9 0 0 0 0</pose>
+    </model>
+    <model name="control_console_desk">
+      <static>true</static>
+      <link name="link">
+        <collision name="desk_top_collision">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.75 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="desk_top_visual">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.75 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="pedestal1_collision">
+          <pose>-0.68 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.35 0.62 0.82</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pedestal1_visual">
+          <pose>-0.68 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.35 0.62 0.82</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="pedestal2_collision">
+          <pose>0.68 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.35 0.62 0.82</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pedestal2_visual">
+          <pose>0.68 0 0.42 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.35 0.62 0.82</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="monitor1_collision">
+          <pose>-0.42 0.18 1.32 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.08 0.42</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="monitor1_visual">
+          <pose>-0.42 0.18 1.32 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.08 0.42</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="monitor2_collision">
+          <pose>0.42 0.18 1.32 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.08 0.42</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="monitor2_visual">
+          <pose>0.42 0.18 1.32 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.08 0.42</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>3.2 5.1 0 0 0 0</pose>
+    </model>
+    <model name="control_server_rack">
+      <static>true</static>
+      <link name="link">
+        <collision name="rack_collision">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.85 2.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="rack_visual">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.85 2.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="unit1_collision">
+          <pose>0 -0.44 1.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="unit1_visual">
+          <pose>0 -0.44 1.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="unit2_collision">
+          <pose>0 -0.44 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="unit2_visual">
+          <pose>0 -0.44 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="unit3_collision">
+          <pose>0 -0.44 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="unit3_visual">
+          <pose>0 -0.44 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="unit4_collision">
+          <pose>0 -0.44 0.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="unit4_visual">
+          <pose>0 -0.44 0.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.62 0.04 0.22</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>8.0 2.0 0 0 0 0</pose>
+    </model>
+    <model name="robot_charging_dock">
+      <static>true</static>
+      <link name="link">
+        <collision name="base_collision">
+          <pose>0 0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.75 0.32</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="base_visual">
+          <pose>0 0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.75 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.16 0.30 0.22 1</ambient>
+            <diffuse>0.25 0.42 0.30 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="back_collision">
+          <pose>0 0.3 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.12 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_visual">
+          <pose>0 0.3 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.0 0.12 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.15 0.19 1</ambient>
+            <diffuse>0.22 0.25 0.29 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="post1_collision">
+          <pose>-0.38 0.22 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post1_visual">
+          <pose>-0.38 0.22 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="post2_collision">
+          <pose>0.38 0.22 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post2_visual">
+          <pose>0.38 0.22 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>3.2 2.0 0 0 0 0</pose>
+    </model>
+    <model name="lab_test_table">
+      <static>true</static>
+      <link name="link">
+        <collision name="top_collision">
+          <pose>0 0 0.88 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 1.0 0.14</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.88 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 1.0 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.29 0.14 1</ambient>
+            <diffuse>0.62 0.40 0.22 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg1_collision">
+          <pose>-0.98 -0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>-0.98 -0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>0.98 -0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>0.98 -0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>-0.98 0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>-0.98 0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>0.98 0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>0.98 0.42 0.43 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.12 0.86</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="fixture_collision">
+          <pose>0 0 1.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.45 0.34</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="fixture_visual">
+          <pose>0 0 1.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.45 0.34</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>6.2 -4.9 0 0 0 0</pose>
+    </model>
+    <model name="lab_equipment_cabinet">
+      <static>true</static>
+      <link name="link">
+        <collision name="body_collision">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 1.4 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="body_visual">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 1.4 2.0</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.60 0.52 1</ambient>
+            <diffuse>0.78 0.76 0.67 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door1_collision">
+          <pose>0 -0.72 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.34 0.04 1.85</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door1_visual">
+          <pose>0 -0.72 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.34 0.04 1.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door2_collision">
+          <pose>0 0.72 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.34 0.04 1.85</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door2_visual">
+          <pose>0 0.72 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.34 0.04 1.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>8.0 -2.0 0 0 0 0</pose>
+    </model>
+    <model name="calibration_platform">
+      <static>true</static>
+      <link name="link">
+        <collision name="platform_collision">
+          <pose>0 0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.4 1.2 0.32</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="platform_visual">
+          <pose>0 0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.4 1.2 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="target_collision">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="target_visual">
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.28</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.16 0.30 0.22 1</ambient>
+            <diffuse>0.25 0.42 0.30 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="post1_collision">
+          <pose>-0.55 -0.42 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.7</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post1_visual">
+          <pose>-0.55 -0.42 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.7</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="post2_collision">
+          <pose>0.55 -0.42 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.7</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post2_visual">
+          <pose>0.55 -0.42 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.7</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.25 0.38 1</ambient>
+            <diffuse>0.20 0.38 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>3.2 -2.0 0 0 0 0</pose>
+    </model>
+    <model name="corridor_fire_cabinet">
+      <static>true</static>
+      <link name="link">
+        <collision name="cabinet_collision">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.22 1.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="cabinet_visual">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.22 1.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.42 0.12 0.10 1</ambient>
+            <diffuse>0.72 0.20 0.16 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>-0.25 5.7 0 0 0 0</pose>
+    </model>
+    <model name="corridor_utility_column">
+      <static>true</static>
+      <link name="link">
+        <collision name="column_collision">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 0.22 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="column_visual">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.22 0.22 2.0</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.34 0.39 1</ambient>
+            <diffuse>0.48 0.52 0.57 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+      <pose>0.25 -5.7 0 0 0 0</pose>
+    </model>
+  </world>
+</sdf>

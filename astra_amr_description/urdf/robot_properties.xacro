@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="astra_amr">
+
+
+    <!-- ====================================== -->
+    <!-- Chassis: أبعاد الهيكل                  -->
+    <!-- ====================================== -->
+
+    <xacro:property name="chassis_length" value="0.55"/>
+    <xacro:property name="chassis_width"  value="0.35"/>
+    <xacro:property name="chassis_height" value="0.09"/>
+
+    <!-- المسافة بين الأرض وأسفل الهيكل -->
+    <xacro:property name="chassis_ground_clearance" value="0.06"/>
+
+    <!-- الكتلة الافتراضية للهيكل -->
+    <xacro:property name="chassis_mass" value="4.0"/>
+
+
+    <!-- ====================================== -->
+    <!-- Drive Wheels: عجلتا القيادة            -->
+    <!-- ====================================== -->
+
+    <!-- قطر العجلة 0.14 m، ونصف القطر 0.07 m -->
+    <xacro:property name="wheel_radius" value="0.07"/>
+
+    <!-- عرض العجلة: افتراض تصميمي -->
+    <xacro:property name="wheel_width" value="0.035"/>
+
+    <!-- كتلة افتراضية للعجلة الواحدة -->
+    <xacro:property name="wheel_mass" value="0.25"/>
+
+    <!-- المسافة بين مركزي العجلتين -->
+    <xacro:property name="wheel_separation" value="0.39"/>
+
+    <!-- موضع محور العجلتين في المؤخرة -->
+    <xacro:property name="drive_wheels_x_position" value="-0.18"/>
+
+
+    <!-- ====================================== -->
+    <!-- Caster Wheel: عجلة التوازن الأمامية    -->
+    <!-- ====================================== -->
+
+    <!-- نصف قطر عجلة التوازن -->
+    <xacro:property name="caster_radius" value="0.025"/>
+
+    <!-- عرض عجلة التوازن -->
+    <xacro:property name="caster_wheel_width" value="0.02"/>
+
+    <!-- الكتل الافتراضية -->
+    <xacro:property name="caster_wheel_mass" value="0.10"/>
+    <xacro:property name="caster_fork_mass" value="0.05"/>
+
+    <!-- أبعاد شوكة عجلة التوازن -->
+    <xacro:property name="caster_fork_width" value="0.005"/>
+    <xacro:property name="caster_fork_gap" value="0.002"/>
+
+    <!--
+        طول الدعامة الرأسي من أسفل الهيكل
+        حتى مركز عجلة التوازن.
+    -->
+
+    <xacro:property
+        name="caster_fork_length"
+        value="${chassis_ground_clearance - caster_radius}"/>
+
+    <!-- العرض الخارجي التقريبي للشوكة -->
+    <xacro:property
+        name="caster_fork_span"
+        value="${caster_wheel_width + 2.0 * caster_fork_width + 2.0 * caster_fork_gap}"/>
+
+    <!-- محور الالتفاف قرب مقدمة الروبوت -->
+    <xacro:property name="caster_x_position" value="0.22"/>
+
+    <!--
+        الإزاحة بين محور الالتفاف ومحور العجلة.
+        مركز العجلة يقع خلف محور الالتفاف بمقدار 0.03 m.
+    -->
+
+    <xacro:property name="caster_trail" value="0.03"/>
+
+
+    <!-- ====================================== -->
+    <!-- LiDAR: مستشعر قياس المسافات            -->
+    <!-- ====================================== -->
+
+    <xacro:property name="lidar_body_radius" value="0.035"/>
+    <xacro:property name="lidar_body_height" value="0.04"/>
+    <xacro:property name="lidar_mass" value="0.12"/>
+
+    <!-- موضع LiDAR في مقدمة الهيكل وعلى خط المنتصف -->
+    <xacro:property name="lidar_x_position" value="0.20"/>
+
+    <!--
+        ارتفاع مركز LiDAR محسوب تلقائيًا
+        كي يستقر أسفل جسم المستشعر على سطح الهيكل.
+    -->
+
+    <xacro:property
+        name="lidar_height"
+        value="${chassis_ground_clearance + chassis_height + lidar_body_height / 2.0}"/>
+
+
+    <!-- ====================================== -->
+    <!-- IMU: وحدة القياس بالقصور الذاتي        -->
+    <!-- ====================================== -->
+
+    <xacro:property name="imu_mass" value="0.01"/>
+
+
+</robot>
