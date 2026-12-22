@@ -1,94 +1,264 @@
+<div align="center">
+
 # Astra AMR
 
-A modular Differential-Drive Autonomous Mobile Robot software project built with **ROS 2 Humble**, **Gazebo Fortress**, **ros2_control**, **SLAM Toolbox**, **Nav2**, and **robot_localization**.
+### Autonomous Mobile Robot | ROS 2 Humble | Gazebo Fortress
 
-> This repository is organized as a ROS 2 multi-package workspace. Each package has a clear responsibility, allowing the robot model, simulation, navigation, sensor processing, and custom controller to be developed independently.
+A modular differential-drive Autonomous Mobile Robot platform featuring simulation, sensor fusion, SLAM, autonomous navigation, and a custom Nav2 controller.
 
-## Project Overview
+<br>
 
-Astra AMR is a differential-drive autonomous mobile robot platform equipped with a 2D LiDAR and an IMU.
+![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314E?style=for-the-badge&logo=ros)
+![Gazebo Fortress](https://img.shields.io/badge/Gazebo-Fortress-orange?style=for-the-badge)
+![C++17](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus)
+![Python 3](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python)
+![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04-E95420?style=for-the-badge&logo=ubuntu)
+![Navigation](https://img.shields.io/badge/Navigation-Nav2-green?style=for-the-badge)
 
-The software architecture includes a Xacro-based robot model, Gazebo Fortress simulation, wheel control, IMU covariance processing, EKF odometry fusion, SLAM mapping, AMCL localization, Nav2 navigation, and a custom Nav2 Rotation Shim controller.
+[Overview](#overview) •
+[Architecture](#system-architecture) •
+[Environments](#simulation-environments) •
+[Installation](#installation) •
+[Run](#running-astra-amr)
 
-The project supports multiple simulated environments, including an indoor test environment, a factory environment, and a multi-floor company environment. Each environment has its corresponding navigation map included in the repository.
+</div>
+
+---
+
+## Overview
+
+**Astra AMR** is a modular Autonomous Mobile Robot software project built around a differential-drive mobile platform equipped with a 2D LiDAR and an IMU.
+
+The project integrates robot modeling, physics-based simulation, sensor processing, odometry fusion, SLAM, localization, and autonomous navigation within a ROS 2 architecture.
+
+The main objective is to develop a reusable and modular AMR software platform in which each subsystem can be developed, tested, and maintained independently.
+
+### Key Features
+
+- Differential-drive robot modeled using URDF and Xacro.
+- Gazebo Fortress simulation with multiple environments.
+- Robot motion control using `ros2_control`.
+- 2D LiDAR and IMU sensor integration.
+- IMU covariance processing.
+- EKF-based sensor fusion using `robot_localization`.
+- SLAM Toolbox configuration for mapping.
+- AMCL-based localization.
+- Autonomous navigation using Nav2.
+- SmacPlanner2D global planner.
+- DWB local planner.
+- Custom Nav2 Rotation Shim controller with collision-checked forward creep.
+
+---
 
 ## Software Stack
 
-- Ubuntu 22.04 LTS
-- ROS 2 Humble
-- Gazebo Fortress (`ros_gz_sim` / `ros_gz_bridge`)
-- C++17 and Python 3
-- URDF / Xacro
-- `ros2_control` and `gz_ros2_control`
-- RViz2
-- SLAM Toolbox
-- Nav2 (Smac Planner and DWB controller)
-- `robot_localization` (EKF)
+| Component | Technology |
+|---|---|
+| Operating System | Ubuntu 22.04 LTS |
+| Robotics Middleware | ROS 2 Humble |
+| Simulation | Gazebo Fortress |
+| Robot Description | URDF / Xacro |
+| Robot Control | ros2_control |
+| Simulation Integration | gz_ros2_control |
+| Visualization | RViz2 |
+| Sensor Processing | C++ / ROS 2 |
+| Localization | AMCL |
+| Sensor Fusion | robot_localization (EKF) |
+| Mapping | SLAM Toolbox |
+| Global Planner | SmacPlanner2D |
+| Local Controller | DWB |
+| Custom Controller | Astra Rotation Shim |
 
-## Repository Structure
+---
+
+## System Architecture
+
+Astra AMR is organized into independent ROS 2 packages with clearly defined responsibilities.
+
+### Runtime Data Flow
+
+```mermaid
+flowchart TB
+    subgraph SIM["Simulation Layer"]
+        GZ["Gazebo Fortress"]
+        LIDAR["2D LiDAR"]
+        IMU["IMU"]
+        DRIVE["Differential Drive"]
+        GZ --> LIDAR
+        GZ --> IMU
+        GZ --> DRIVE
+    end
+
+    subgraph SENSORS["Sensor Processing"]
+        LPROC["IMU Covariance Node"]
+        EKF["robot_localization EKF"]
+        LIDAR --> SCAN["/scan"]
+        IMU --> RAW["/imu"]
+        RAW --> LPROC
+        LPROC --> COV["/imu/cov"]
+        DRIVE --> ODOM["/odom"]
+        ODOM --> EKF
+        COV --> EKF
+    end
+
+    subgraph NAV["Localization and Navigation"]
+        MAP["Map Server"]
+        AMCL["AMCL"]
+        COST["Nav2 Costmaps"]
+        SMAC["SmacPlanner2D"]
+        ROT["Astra Rotation Shim"]
+        DWB["DWB Local Planner"]
+
+        MAP --> AMCL
+        SCAN --> AMCL
+        EKF --> FILTERED["/odometry/filtered"]
+        FILTERED --> AMCL
+        AMCL --> COST
+        MAP --> COST
+        SCAN --> COST
+        COST --> SMAC
+        SMAC --> ROT
+        ROT --> DWB
+    end
+
+    DWB --> CMD["Velocity Commands"]
+    CMD --> DRIVE
+```
+
+### ROS 2 Package Structure
 
 ```text
 Astra_AMR/
-├── astra_amr/                         # ROS 2 meta-package
-├── astra_amr_description/             # URDF/Xacro, ros2_control config, RViz
-├── astra_amr_gazebo/                  # Gazebo launch, SDF worlds, world tools
-├── astra_amr_navigation/              # Nav2/SLAM config, launch, and maps
-├── astra_sensor_processing/           # IMU covariance processing and EKF config
-├── astra_rotation_shim_controller/    # Custom Nav2 controller plugin
-├── astra_amr_bringup/                 # Top-level bringup and teleop launch files
-├── docs/                              # Architecture and project documentation
-├── README.md
-└── .gitignore
+│
+├── astra_amr/
+│
+├── astra_amr_description/
+│   ├── urdf/
+│   ├── config/
+│   └── rviz/
+│
+├── astra_amr_gazebo/
+│   ├── worlds/
+│   ├── launch/
+│   ├── tools/
+│   └── docs/
+│
+├── astra_amr_navigation/
+│   ├── config/
+│   ├── launch/
+│   └── maps/
+│
+├── astra_sensor_processing/
+│   ├── config/
+│   ├── launch/
+│   └── src/
+│
+├── astra_rotation_shim_controller/
+│   ├── include/
+│   └── src/
+│
+├── astra_amr_bringup/
+│   └── launch/
+│
+└── docs/
 ```
 
 ### Package Responsibilities
 
-| Package | Responsibility |
+| Package | Description |
 |---|---|
-| `astra_amr` | Meta-package collecting the project packages. |
-| `astra_amr_description` | Robot Xacro model, ros2_control description/configuration, and RViz configuration. |
-| `astra_amr_gazebo` | Gazebo Fortress worlds, simulation launch, world-generation tools, and environment previews. |
-| `astra_amr_navigation` | SLAM Toolbox parameters, Nav2 configuration, navigation launch, and packaged maps. |
-| `astra_sensor_processing` | IMU covariance processing node and EKF configuration/launch. |
-| `astra_rotation_shim_controller` | Custom Nav2 controller plugin that adds collision-checked forward creep during initial heading alignment. |
-| `astra_amr_bringup` | Full simulation/navigation launch and keyboard teleoperation launch. |
+| `astra_amr` | ROS 2 meta-package. |
+| `astra_amr_description` | Robot model, Xacro files, controllers configuration, and RViz settings. |
+| `astra_amr_gazebo` | Gazebo worlds, simulation launch, and environment generation tools. |
+| `astra_amr_navigation` | Nav2 and SLAM configuration, navigation launch, and maps. |
+| `astra_sensor_processing` | IMU covariance processing and EKF configuration. |
+| `astra_rotation_shim_controller` | Custom Nav2 Rotation Shim controller plugin. |
+| `astra_amr_bringup` | Main launch entry point and keyboard teleoperation. |
 
-## Hardware Context
+---
 
-The current robot description models Astra as a differential-drive platform.
+## Simulation Environments
 
-The Xacro model includes the chassis, two drive wheels, caster assembly, LiDAR, IMU, and `gz_ros2_control` integration.
+Astra AMR includes three simulated environments with corresponding navigation maps.
 
-Physical motor and sensor performance must be validated on the actual hardware separately from Gazebo simulation.
+### 1. Indoor Test Environment
 
-## Prerequisites
+World: `astra_indoor_world`
 
-Install ROS 2 Humble and the ROS 2 development tools for Ubuntu 22.04.
+Default environment for the complete simulation and navigation workflow.
 
-The project also requires the ROS packages used by its package manifests, including:
+Map: `astra_indoor_world.yaml`
 
-- `ros-humble-ros-gz-sim`
-- `ros-humble-ros-gz-bridge`
-- `ros-humble-gz-ros2-control`
-- `ros-humble-ros2-control`
-- `ros-humble-ros2-controllers`
-- `ros-humble-navigation2`
-- `ros-humble-nav2-bringup`
-- `ros-humble-nav2-smac-planner`
-- `ros-humble-slam-toolbox`
-- `ros-humble-robot-localization`
-- `ros-humble-xacro`
-- `ros-humble-rviz2`
-- `ros-humble-teleop-twist-keyboard`
-- `python3-colcon-common-extensions`
+### 2. Factory Environment
 
-The world and map generation tools additionally use NumPy, SciPy, and Pillow.
+World: `astra_factory`
 
-## Build
+![Factory Environment Plan](astra_amr_gazebo/docs/astra_factory_plan.png)
 
-Create or use a ROS 2 workspace and place this repository inside its `src` directory.
+### 3. Company Environment
 
-Build the workspace from its root:
+World: `astra_company`
+
+**Floor 0**
+
+![Company Floor 0](astra_amr_gazebo/docs/astra_company_floor0_plan.png)
+
+**Floor 1**
+
+![Company Floor 1](astra_amr_gazebo/docs/astra_company_floor1_plan.png)
+
+**Floor 2**
+
+![Company Floor 2](astra_amr_gazebo/docs/astra_company_floor2_plan.png)
+
+### Packaged Maps
+
+| Environment | Map |
+|---|---|
+| Indoor | `astra_indoor_world.yaml` |
+| Factory | `astra_factory.yaml` |
+| Company Floor 0 | `astra_company.yaml` |
+| Company Floor 1 | `astra_company_floor1.yaml` |
+| Company Floor 2 | `astra_company_floor2.yaml` |
+
+All maps are stored in:
+
+`astra_amr_navigation/maps/`
+
+---
+
+## Installation
+
+### Prerequisites
+
+- Ubuntu 22.04 LTS.
+- ROS 2 Humble.
+- Gazebo Fortress.
+- `colcon` build tools.
+- Dependencies declared in the ROS 2 package manifests.
+
+Install the workspace dependencies:
+
+```bash
+sudo apt update
+
+sudo apt install python3-colcon-common-extensions python3-rosdep
+
+sudo rosdep init
+rosdep update
+```
+
+### Clone the Repository
+
+```bash
+mkdir -p ~/astra_amr_ws/src
+
+cd ~/astra_amr_ws/src
+
+git clone https://github.com/enghamam01-mec/Astra_AMR.git
+```
+
+### Install Dependencies and Build
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -102,47 +272,39 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-To build only the Astra meta-package and its dependencies:
+---
 
-```bash
-colcon build --symlink-install --packages-up-to astra_amr
-```
-
-## Run
+## Running Astra AMR
 
 ### Full Simulation and Navigation
 
-The indoor environment is the default environment.
-
-To launch the complete Astra AMR simulation and navigation stack:
+The indoor environment is the default.
 
 ```bash
 ros2 launch astra_amr_bringup bringup.launch.py
 ```
 
-This starts the indoor Gazebo world, robot simulation, sensor processing, EKF, map server, AMCL, and Nav2.
+This launches the simulation and navigation workflow, including Gazebo, robot spawning, sensor processing, EKF, Map Server, AMCL, and Nav2.
 
-To explicitly select another environment, use the following commands.
-
-**Factory environment:**
+### Factory Environment
 
 ```bash
 ros2 launch astra_amr_bringup bringup.launch.py world:=astra_factory
 ```
 
-**Company environment:**
+### Company Environment
 
 ```bash
 ros2 launch astra_amr_bringup bringup.launch.py world:=astra_company
 ```
 
-**Company floor 1:**
+For Floor 1:
 
 ```bash
 ros2 launch astra_amr_bringup bringup.launch.py world:=astra_company floor:=1
 ```
 
-**Company floor 2:**
+For Floor 2:
 
 ```bash
 ros2 launch astra_amr_bringup bringup.launch.py world:=astra_company floor:=2
@@ -150,38 +312,16 @@ ros2 launch astra_amr_bringup bringup.launch.py world:=astra_company floor:=2
 
 ### Simulation Only
 
-To launch Gazebo and the robot simulation without starting Nav2:
-
 ```bash
 ros2 launch astra_amr_gazebo gazebo.launch.py
 ```
 
-To select a specific world:
-
-```bash
-ros2 launch astra_amr_gazebo gazebo.launch.py world:=astra_indoor_world
-```
-
 ### Navigation Only
 
-When the robot simulation and its sensor/odometry topics are already running:
+When Gazebo, the robot, and its sensor/odometry topics are already running:
 
 ```bash
 ros2 launch astra_amr_navigation navigation.launch.py
-```
-
-The default indoor map is loaded automatically.
-
-To select another environment:
-
-```bash
-ros2 launch astra_amr_navigation navigation.launch.py world:=astra_factory
-```
-
-An external map can also be specified manually:
-
-```bash
-ros2 launch astra_amr_navigation navigation.launch.py map:=/absolute/path/to/map.yaml
 ```
 
 ### Keyboard Teleoperation
@@ -190,62 +330,92 @@ ros2 launch astra_amr_navigation navigation.launch.py map:=/absolute/path/to/map
 ros2 launch astra_amr_bringup teleop.launch.py
 ```
 
-## Maps and Environments
+---
 
-The repository includes three simulated environments and their corresponding navigation maps.
+## Navigation Configuration
 
-| Environment | World | Included map |
-|---|---|---|
-| Indoor test | `astra_indoor_world` | `astra_indoor_world.yaml` / `astra_indoor_world.pgm` |
-| Factory | `astra_factory` | `astra_factory.yaml` / `astra_factory.pgm` |
-| Company floor 0 | `astra_company`, `floor:=0` | `astra_company.yaml` / `astra_company.pgm` |
-| Company floor 1 | `astra_company`, `floor:=1` | `astra_company_floor1.yaml` / `.pgm` |
-| Company floor 2 | `astra_company`, `floor:=2` | `astra_company_floor2.yaml` / `.pgm` |
+The current Nav2 configuration is maintained in:
 
-All navigation maps are stored in:
+`astra_amr_navigation/config/nav2_params.yaml`
 
-```text
-astra_amr_navigation/maps/
-```
+The navigation stack uses:
 
-The repository also contains the saved SLAM session files for the indoor environment:
+- **AMCL** for robot localization.
+- **SmacPlanner2D** for global path planning.
+- **DWB** as the primary local planner.
+- **Astra Rotation Shim** as a custom controller wrapper.
+- **Costmaps** for static and dynamic obstacle representation.
+- **robot_localization EKF** for odometry and IMU fusion.
+
+The custom Rotation Shim controller introduces collision-checked forward movement during initial heading alignment, while using DWB as its primary local controller.
+
+---
+
+## SLAM Session Data
+
+The repository includes saved indoor SLAM session files:
 
 ```text
 astra_world_session_clean_01.data
 astra_world_session_clean_01.posegraph
 ```
 
-These files preserve the SLAM session data and are separate from the occupancy-grid maps used by Nav2 Map Server.
+These files are retained separately from the occupancy-grid maps used by Nav2.
 
-The factory and company worlds/maps can be regenerated using the deterministic Python world-generation scripts.
+SLAM Toolbox parameters are available in:
 
-Run the following command from the repository root after installing NumPy, SciPy, and Pillow:
+`astra_amr_navigation/config/mapper_params_online_async.yaml`
 
-```bash
-python3 astra_amr_gazebo/tools/generate_worlds.py
-```
+---
 
-## Architecture
+## Documentation
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for package boundaries and the runtime data flow.
+Additional project documentation:
 
-## Development Notes
+- [System Architecture](docs/ARCHITECTURE.md)
+- [GitHub Upload Instructions](docs/GITHUB_UPLOAD.md)
+- [Bringup Package](astra_amr_bringup/README.md)
+- [Navigation Package](astra_amr_navigation/README.md)
+- [Gazebo Package](astra_amr_gazebo/README.md)
 
-- The Nav2 parameter file in `astra_amr_navigation/config/nav2_params.yaml` is the source of truth for the current navigation configuration.
-- The custom controller is loaded through pluginlib by `controller_server`.
-- `astra_sensor_processing` republishes `/imu` as `/imu/cov`; the EKF configuration consumes `/imu/cov` and `/odom`.
-- The indoor environment is the default world for the full bringup launch.
-- Each supported environment has a corresponding packaged map.
-- Build artifacts, local logs, nested `.git` directories, and machine-specific paths are not part of this repository.
+---
 
-## GitHub Upload
+## Hardware Context
 
-See [`docs/GITHUB_UPLOAD.md`](docs/GITHUB_UPLOAD.md) for instructions on creating the GitHub repository and pushing this source tree from your own GitHub account.
+The robot description represents a differential-drive AMR platform with:
+
+- Two powered drive wheels.
+- Caster wheel assembly.
+- 2D LiDAR.
+- IMU.
+- Raspberry Pi-based computing architecture in the physical platform.
+
+Simulation behavior and physical hardware performance must be validated separately.
+
+---
+
+## Development
+
+The project is organized to support independent development of its ROS 2 packages.
+
+Build artifacts and local environment files are excluded through `.gitignore`.
+
+---
 
 ## License
 
-No open-source license has been selected for this project yet. Until a license is added, the repository should be treated as all-rights-reserved; public visibility alone does not grant reuse rights.
+No open-source license has been selected yet. Until a license is added, this project remains all-rights-reserved.
+
+---
 
 ## Author
 
 **Hamam Elhassin**
+
+[GitHub Profile](https://github.com/enghamam01-mec)
+
+<div align="center">
+
+**Astra AMR — Building Autonomous Mobile Robotics with ROS 2**
+
+</div>
